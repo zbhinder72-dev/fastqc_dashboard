@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FastQC Quality Dashboard</title>
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>Interactive Phred Quality Visualization Dashboard</h1>
+    <p class="subtitle">Per Base Sequence Quality — FastQC Alternative Visualization</p>
+
+    <!-- Upload Section -->
+    <div class="upload-box">
+      <label for="fileInput">Upload your fastqc_data.txt file:</label>
+      <input type="file" id="fileInput" accept=".txt" />
+      <button id="uploadBtn">Generate Chart</button>
+      <p id="statusMsg" class="status"></p>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend" id="legend" style="display:none;">
+      <span class="legend-item"><span class="dot bar"></span> Mean Quality</span>
+      <span class="legend-item"><span class="dot median"></span> Median</span>
+      <span class="legend-item"><span class="dot q1"></span> Lower Quartile (Q1)</span>
+      <span class="legend-item"><span class="dot q3"></span> Upper Quartile (Q3)</span>
+      <span class="legend-item"><span class="dot q30"></span> Q30 Threshold</span>
+      <span class="legend-item"><span class="dot q20"></span> Q20 Threshold</span>
+    </div>
+
+    <!-- Chart -->
+    <div id="chart"></div>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='js/chart.js') }}"></script>
+
+</body>
+</html>
